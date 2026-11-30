@@ -1,0 +1,818 @@
+/* ==========================================================================
+   CodeLens Memory Visualizer Styling
+   Modern dark developer-tool aesthetic with emerald & cyan accents
+   ========================================================================== */
+
+.memory-visualizer-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  color: var(--text, #ecfdf3);
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+}
+
+/* --------------------------------------------------------------------------
+   Toolbar & Status Header
+   -------------------------------------------------------------------------- */
+.memory-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 20px;
+  border: 1px solid rgba(74, 222, 128, 0.18);
+  border-radius: 18px;
+  background: rgba(16, 35, 24, 0.65);
+  backdrop-filter: blur(14px);
+}
+
+.memory-toolbar__left,
+.memory-toolbar__right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.memory-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font: 0.76rem 'IBM Plex Mono', monospace;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.memory-badge--stack {
+  background: rgba(99, 102, 241, 0.15);
+  border: 1px solid rgba(129, 140, 248, 0.3);
+  color: #c7d2fe;
+}
+
+.memory-badge--heap {
+  background: rgba(20, 184, 166, 0.15);
+  border: 1px solid rgba(45, 212, 191, 0.3);
+  color: #99f6e4;
+}
+
+.memory-badge--step {
+  background: rgba(74, 222, 128, 0.12);
+  border: 1px solid rgba(74, 222, 128, 0.25);
+  color: var(--accent-4, #bbf7d0);
+}
+
+.memory-badge__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+
+.memory-btn-group {
+  display: inline-flex;
+  border: 1px solid rgba(74, 222, 128, 0.2);
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(6, 16, 10, 0.6);
+}
+
+.memory-btn-group button {
+  padding: 7px 14px;
+  border: none;
+  background: transparent;
+  color: var(--muted, #a7c4b0);
+  font: 0.78rem 'IBM Plex Mono', monospace;
+  cursor: pointer;
+  transition: all 180ms ease;
+}
+
+.memory-btn-group button:hover {
+  color: var(--text, #ecfdf3);
+  background: rgba(74, 222, 128, 0.08);
+}
+
+.memory-btn-group button.is-active {
+  background: rgba(74, 222, 128, 0.2);
+  color: var(--accent-4, #bbf7d0);
+  font-weight: 600;
+}
+
+.memory-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: 1px solid rgba(74, 222, 128, 0.2);
+  border-radius: 12px;
+  background: rgba(6, 16, 10, 0.6);
+  color: var(--muted, #a7c4b0);
+  font: 0.78rem 'IBM Plex Mono', monospace;
+  cursor: pointer;
+  transition: all 180ms ease;
+}
+
+.memory-toggle-btn:hover {
+  border-color: rgba(74, 222, 128, 0.4);
+  color: var(--text, #ecfdf3);
+}
+
+.memory-toggle-btn.is-active {
+  background: rgba(74, 222, 128, 0.16);
+  border-color: var(--accent-2, #4ade80);
+  color: var(--accent-4, #bbf7d0);
+}
+
+/* --------------------------------------------------------------------------
+   Beginner Explanation Banner
+   -------------------------------------------------------------------------- */
+.memory-explanation-banner {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 22px;
+  border-radius: 18px;
+  border: 1px solid rgba(74, 222, 128, 0.25);
+  background: linear-gradient(135deg, rgba(21, 128, 61, 0.25) 0%, rgba(6, 16, 10, 0.85) 100%);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  position: relative;
+  overflow: hidden;
+}
+
+.memory-explanation-banner::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, #4ade80, #2dd4bf);
+}
+
+.memory-explanation-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 1.3rem;
+  background: rgba(74, 222, 128, 0.18);
+  border: 1px solid rgba(74, 222, 128, 0.3);
+  color: var(--accent-4, #bbf7d0);
+}
+
+.memory-explanation-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.memory-explanation-kicker {
+  color: var(--accent-2, #4ade80);
+  font: 0.72rem 'IBM Plex Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.memory-explanation-text {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text, #ecfdf3);
+  line-height: 1.5;
+}
+
+.memory-explanation-tip {
+  margin-top: 4px;
+  font-size: 0.8rem;
+  color: var(--muted, #a7c4b0);
+  font-style: italic;
+}
+
+/* --------------------------------------------------------------------------
+   Two-Section Architecture: Stack vs Heap
+   -------------------------------------------------------------------------- */
+.memory-canvas {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 24px;
+  width: 100%;
+}
+
+.memory-canvas--stack-only {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.memory-canvas--heap-only {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Section Shell */
+.memory-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px;
+  border-radius: 22px;
+  background: rgba(10, 24, 16, 0.72);
+  border: 1px solid rgba(74, 222, 128, 0.16);
+  min-height: 420px;
+}
+
+.memory-section--stack {
+  border-top: 3px solid #818cf8;
+}
+
+.memory-section--heap {
+  border-top: 3px solid #2dd4bf;
+}
+
+.memory-section__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(74, 222, 128, 0.12);
+}
+
+.memory-section__heading h3 {
+  margin: 0 0 4px;
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.memory-section__heading p {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--muted, #a7c4b0);
+  line-height: 1.4;
+}
+
+.memory-section__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 13px;
+  font: 0.72rem 'IBM Plex Mono', monospace;
+  font-weight: 600;
+  background: rgba(74, 222, 128, 0.12);
+  color: var(--accent-4, #bbf7d0);
+}
+
+/* --------------------------------------------------------------------------
+   Stack Memory View
+   -------------------------------------------------------------------------- */
+.stack-frames-list {
+  display: flex;
+  flex-direction: column-reverse; /* Stack grows upwards visually */
+  gap: 16px;
+}
+
+.stack-frame {
+  border-radius: 16px;
+  border: 1px solid rgba(129, 140, 248, 0.25);
+  background: rgba(15, 23, 42, 0.65);
+  overflow: hidden;
+  transition: all 240ms ease;
+  animation: stackFrameSlideIn 320ms ease-out both;
+}
+
+@keyframes stackFrameSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stack-frame.is-active {
+  border-color: rgba(129, 140, 248, 0.65);
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.18);
+  background: rgba(15, 23, 42, 0.82);
+}
+
+.stack-frame.is-selected {
+  outline: 2px solid var(--accent-2, #4ade80);
+}
+
+.stack-frame__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: rgba(30, 41, 59, 0.75);
+  border-bottom: 1px solid rgba(129, 140, 248, 0.2);
+  cursor: pointer;
+  user-select: none;
+}
+
+.stack-frame__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 0.88rem 'IBM Plex Mono', monospace;
+  font-weight: 600;
+  color: #e0e7ff;
+}
+
+.stack-frame__depth {
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 0.68rem;
+  background: rgba(99, 102, 241, 0.2);
+  color: #a5b4fc;
+}
+
+.stack-frame__status {
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 0.66rem;
+  font-family: 'IBM Plex Mono', monospace;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.stack-frame__status--active {
+  background: rgba(74, 222, 128, 0.2);
+  color: #86efac;
+  border: 1px solid rgba(74, 222, 128, 0.35);
+}
+
+.stack-frame__status--caller {
+  background: rgba(148, 163, 184, 0.15);
+  color: #cbd5e1;
+}
+
+.stack-frame__body {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Variable Table / Cell in Stack */
+.variable-cell {
+  display: grid;
+  grid-template-columns: minmax(70px, 1fr) minmax(60px, 0.8fr) minmax(90px, 1.4fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: rgba(6, 16, 10, 0.5);
+  border: 1px solid rgba(74, 222, 128, 0.1);
+  font: 0.82rem 'IBM Plex Mono', monospace;
+  cursor: pointer;
+  transition: all 180ms ease;
+  animation: cellAppear 280ms ease-out both;
+}
+
+@keyframes cellAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.variable-cell:hover {
+  background: rgba(74, 222, 128, 0.08);
+  border-color: rgba(74, 222, 128, 0.28);
+}
+
+.variable-cell.is-selected {
+  outline: 2px solid var(--accent-2, #4ade80);
+  background: rgba(74, 222, 128, 0.14);
+}
+
+.variable-cell.is-updated {
+  animation: cellUpdateFlash 1.2s ease-out;
+}
+
+@keyframes cellUpdateFlash {
+  0% {
+    background: rgba(74, 222, 128, 0.38);
+    border-color: #4ade80;
+    box-shadow: 0 0 16px rgba(74, 222, 128, 0.4);
+  }
+  100% {
+    background: rgba(6, 16, 10, 0.5);
+    border-color: rgba(74, 222, 128, 0.1);
+  }
+}
+
+.variable-cell.is-out-of-scope {
+  opacity: 0.38;
+  filter: grayscale(0.8);
+  border-style: dashed;
+}
+
+.variable-cell__name {
+  color: #f1f5f9;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.variable-cell__type {
+  color: #94a3b8;
+  font-size: 0.74rem;
+}
+
+.variable-cell__value {
+  color: var(--accent-4, #bbf7d0);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.variable-cell__value-old {
+  color: #94a3b8;
+  font-size: 0.74rem;
+  text-decoration: line-through;
+}
+
+.variable-cell__ref-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  background: rgba(20, 184, 166, 0.2);
+  border: 1px solid rgba(45, 212, 191, 0.4);
+  color: #5eead4;
+  cursor: pointer;
+  transition: all 180ms ease;
+}
+
+.variable-cell__ref-pill:hover,
+.variable-cell__ref-pill.is-hovered {
+  background: rgba(45, 212, 191, 0.4);
+  color: #fff;
+  box-shadow: 0 0 12px rgba(45, 212, 191, 0.6);
+  transform: translateX(2px);
+}
+
+.variable-cell__scope-badge {
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.64rem;
+  color: #94a3b8;
+  background: rgba(148, 163, 184, 0.12);
+}
+
+/* --------------------------------------------------------------------------
+   Heap Memory View
+   -------------------------------------------------------------------------- */
+.heap-objects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.heap-block {
+  border-radius: 16px;
+  border: 1px solid rgba(45, 212, 191, 0.25);
+  background: rgba(13, 27, 24, 0.7);
+  overflow: hidden;
+  transition: all 240ms ease;
+  animation: heapBlockAppear 300ms ease-out both;
+}
+
+@keyframes heapBlockAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.heap-block:hover {
+  border-color: rgba(45, 212, 191, 0.45);
+}
+
+.heap-block.is-selected {
+  outline: 2px solid #2dd4bf;
+  box-shadow: 0 0 20px rgba(45, 212, 191, 0.25);
+}
+
+.heap-block.is-highlighted {
+  border-color: #2dd4bf;
+  box-shadow: 0 0 24px rgba(45, 212, 191, 0.35);
+  background: rgba(17, 36, 32, 0.88);
+}
+
+.heap-block__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: rgba(20, 48, 42, 0.55);
+  border-bottom: 1px solid rgba(45, 212, 191, 0.2);
+  cursor: pointer;
+}
+
+.heap-block__id {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 0.86rem 'IBM Plex Mono', monospace;
+  font-weight: 700;
+  color: #5eead4;
+}
+
+.heap-block__type {
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 0.68rem;
+  background: rgba(45, 212, 191, 0.15);
+  color: #99f6e4;
+}
+
+.heap-block__refs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 0.72rem 'IBM Plex Mono', monospace;
+  color: var(--muted, #a7c4b0);
+}
+
+.heap-block__ref-tag {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(74, 222, 128, 0.15);
+  border: 1px solid rgba(74, 222, 128, 0.25);
+  color: var(--accent-4, #bbf7d0);
+  font-weight: 600;
+}
+
+.heap-block__body {
+  padding: 16px;
+}
+
+/* Array Grid Visualization */
+.array-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.array-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 52px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(45, 212, 191, 0.2);
+  background: rgba(6, 16, 12, 0.65);
+  font-family: 'IBM Plex Mono', monospace;
+  transition: all 200ms ease;
+  cursor: pointer;
+}
+
+.array-slot:hover {
+  border-color: rgba(45, 212, 191, 0.5);
+  transform: translateY(-2px);
+}
+
+.array-slot.is-modified {
+  border-color: #fde047;
+  background: rgba(234, 179, 8, 0.12);
+  animation: slotModifiedPulse 1.2s ease-out;
+}
+
+@keyframes slotModifiedPulse {
+  0% {
+    box-shadow: 0 0 16px rgba(234, 179, 8, 0.6);
+    transform: scale(1.08);
+  }
+  100% {
+    box-shadow: none;
+    transform: scale(1);
+  }
+}
+
+.array-slot__index {
+  width: 100%;
+  padding: 4px 6px;
+  text-align: center;
+  font-size: 0.66rem;
+  color: #94a3b8;
+  background: rgba(30, 41, 59, 0.5);
+  border-bottom: 1px solid rgba(45, 212, 191, 0.15);
+}
+
+.array-slot__value {
+  padding: 8px 6px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #ecfdf3;
+}
+
+.array-slot.is-modified .array-slot__value {
+  color: #fef08a;
+}
+
+/* --------------------------------------------------------------------------
+   Dynamic Reference Connectors (SVG Overlay)
+   -------------------------------------------------------------------------- */
+.memory-connectors-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.memory-connector-path {
+  fill: none;
+  stroke: rgba(45, 212, 191, 0.45);
+  stroke-width: 2;
+  stroke-dasharray: 6 3;
+  animation: connectorDash 20s linear infinite;
+  transition: stroke 200ms ease, stroke-width 200ms ease;
+}
+
+@keyframes connectorDash {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+.memory-connector-path.is-hovered {
+  stroke: #2dd4bf;
+  stroke-width: 3.5;
+  filter: drop-shadow(0 0 6px rgba(45, 212, 191, 0.8));
+}
+
+/* --------------------------------------------------------------------------
+   Memory Inspector Panel
+   -------------------------------------------------------------------------- */
+.memory-inspector {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px 24px;
+  border-radius: 18px;
+  border: 1px solid rgba(74, 222, 128, 0.18);
+  background: rgba(11, 26, 17, 0.8);
+  backdrop-filter: blur(12px);
+}
+
+.memory-inspector__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.memory-inspector__header h4 {
+  margin: 0;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  color: var(--accent-4, #bbf7d0);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.memory-inspector__badge {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font: 0.68rem 'IBM Plex Mono', monospace;
+  background: rgba(74, 222, 128, 0.12);
+  color: var(--accent-2, #4ade80);
+}
+
+.memory-inspector__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+}
+
+.memory-inspector__item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(6, 16, 10, 0.5);
+  border: 1px solid rgba(74, 222, 128, 0.1);
+}
+
+.memory-inspector__label {
+  font: 0.7rem 'IBM Plex Mono', monospace;
+  color: var(--muted, #a7c4b0);
+  text-transform: uppercase;
+}
+
+.memory-inspector__val {
+  font: 0.86rem 'IBM Plex Mono', monospace;
+  font-weight: 600;
+  color: var(--text, #ecfdf3);
+  word-break: break-all;
+}
+
+.memory-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  padding: 30px;
+  text-align: center;
+  color: var(--muted, #a7c4b0);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.memory-empty-state__icon {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  opacity: 0.6;
+}
+
+/* --------------------------------------------------------------------------
+   Sample Presets Bar
+   -------------------------------------------------------------------------- */
+.memory-presets-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: rgba(6, 16, 10, 0.45);
+  border: 1px solid rgba(74, 222, 128, 0.12);
+  font: 0.78rem 'IBM Plex Mono', monospace;
+}
+
+.memory-presets-label {
+  color: var(--muted, #a7c4b0);
+  font-weight: 500;
+}
+
+.memory-preset-chip {
+  padding: 5px 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(74, 222, 128, 0.18);
+  background: transparent;
+  color: var(--text, #ecfdf3);
+  cursor: pointer;
+  font: inherit;
+  transition: all 180ms ease;
+}
+
+.memory-preset-chip:hover {
+  background: rgba(74, 222, 128, 0.14);
+  border-color: var(--accent-2, #4ade80);
+  color: var(--accent-4, #bbf7d0);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Layout
+   -------------------------------------------------------------------------- */
+@media (max-width: 992px) {
+  .memory-canvas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .memory-connectors-svg {
+    display: none; /* Hide SVG bezier arrows on stacked layout to avoid misalignment */
+  }
+
+  .memory-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
