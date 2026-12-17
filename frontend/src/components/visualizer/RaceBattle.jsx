@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import BarDisplay from './BarDisplay';
-import { SORTING_ALGORITHMS } from './algorithmData';
-import { generateSortingSteps } from './sortingAlgorithms';
-import { sound } from './soundEngine';
+import { SORTING_ALGORITHMS } from '../../engine/algorithms/algorithmData';
+import { generateSortingSteps } from '../../engine/algorithms/sortingAlgorithms';
+import { sound } from '../../engine/soundEngine';
 import ConfettiCanvas from './ConfettiCanvas';
 
 export default function RaceBattle({ baseArray, theme }) {

@@ -6,11 +6,11 @@ import {
     Navigate
 } from "react-router-dom";
 
-import HomePage from "./HomePage";
-import LoginPage from "./LoginPage";
-import SignupPage from "./SignupPage";
-import CodeEditorPage from "./CodeEditorPage";
-import VisualizerPage from "./visualizer/VisualizerPage";
+import HomePage from "./pages/HomePage";
+import LoginPage from "./pages/LoginPage";
+import SignupPage from "./pages/SignupPage";
+import CodeEditorPage from "./pages/CodeEditorPage";
+import VisualizerPage from "./pages/VisualizerPage";
 
 function App() {
 

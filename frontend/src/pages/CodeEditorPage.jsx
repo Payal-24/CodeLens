@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { DEMO_CODE, executeJava } from './executionEngine';
-import { sound } from './visualizer/soundEngine';
-import ProfileMenu from './ProfileMenu';
-import MemoryVisualizer from './memory/MemoryVisualizer';
+import { DEMO_CODE, executeJava } from '../engine/executionEngine';
+import { sound } from '../engine/soundEngine';
+import ProfileMenu from '../components/ProfileMenu';
+import MemoryVisualizer from '../components/memory/MemoryVisualizer';
 
 const speeds = [
   { label: '0.5× (Slow)', value: 1000 },

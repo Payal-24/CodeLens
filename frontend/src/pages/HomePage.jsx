@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import ProfileMenu from './ProfileMenu';
+import ProfileMenu from '../components/ProfileMenu';
 
 const navItems = [
   { label: 'Home', href: '#home' },

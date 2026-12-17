@@ -1,13 +1,13 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
-import BarDisplay from './BarDisplay';
-import RaceBattle from './RaceBattle';
-import ConfettiCanvas from './ConfettiCanvas';
-import { SORTING_ALGORITHMS, SEARCHING_ALGORITHMS } from './algorithmData';
-import { generateSortingSteps } from './sortingAlgorithms';
-import { generateSearchingSteps } from './searchingAlgorithms';
-import { sound, dispatchVisualStepSound } from './soundEngine';
-import ProfileMenu from '../ProfileMenu';
+import BarDisplay from '../components/visualizer/BarDisplay';
+import RaceBattle from '../components/visualizer/RaceBattle';
+import ConfettiCanvas from '../components/visualizer/ConfettiCanvas';
+import { SORTING_ALGORITHMS, SEARCHING_ALGORITHMS } from '../engine/algorithms/algorithmData';
+import { generateSortingSteps } from '../engine/algorithms/sortingAlgorithms';
+import { generateSearchingSteps } from '../engine/algorithms/searchingAlgorithms';
+import { sound, dispatchVisualStepSound } from '../engine/soundEngine';
+import ProfileMenu from '../components/ProfileMenu';
 
 // Default array generator helper
 function generateArray(size = 14, type = 'random') {

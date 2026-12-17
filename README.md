@@ -2,11 +2,36 @@
 
 CodeLens is a modern, developer-focused educational platform that helps programmers understand code execution and memory allocation visually.
 
+## Project Structure
+
+```
+CodeLens/
+├── frontend/          # React + Vite client application
+│   ├── src/
+│   │   ├── components/
+│   │   ├── engine/
+│   │   ├── pages/
+│   │   └── styles/
+│   ├── index.html
+│   ├── package.json
+│   └── vite.config.js
+├── backend/           # Express + MongoDB API server
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── package.json
+│   └── server.js
+└── package.json       # Root workspace scripts
+```
+
 ## Scripts
 
-- `npm install`
-- `npm run dev`
-- `npm run dev:all` (frontend + backend concurrently)
+- `npm run install:all` (install root, frontend, and backend dependencies)
+- `npm run dev` (frontend + backend concurrently)
+- `npm run dev:frontend`
+- `npm run dev:backend`
 - `npm run build`
 - `npm run preview`
 
@@ -15,13 +40,14 @@ CodeLens is a modern, developer-focused educational platform that helps programm
 Start MongoDB, then run the backend in one terminal:
 
 ```powershell
-cd Backend
+cd backend
 npm start
 ```
 
 In a second terminal, start the frontend:
 
 ```powershell
+cd frontend
 npm run dev
 ```
 

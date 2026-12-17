@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import SuccessModal from "./SuccessModal";
+import SuccessModal from "../components/SuccessModal";
 
 function LoginPage() {
     const [email, setEmail] = useState("");
